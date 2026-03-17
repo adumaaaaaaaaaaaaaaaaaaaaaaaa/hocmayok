@@ -1,0 +1,8 @@
+opencv-python
+pytesseract
+ultralytics
+torch
+torchvision
+numpy
+flask
+werkzeug

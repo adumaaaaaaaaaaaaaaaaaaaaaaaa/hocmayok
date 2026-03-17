@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALPR System</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-elements">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+    
+    <div class="container glass-panel">
+        <header>
+            <h1>Hệ Thống Nhận Diện Biển Số</h1>
+            <p>Sử dụng công nghệ YOLOv8 & Tesseract OCR</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('image', event)">Tải Ảnh Lên</button>
+            <button class="tab-btn" onclick="switchTab('webcam', event)">Webcam Trực Tiếp</button>
+            <button class="tab-btn" onclick="switchTab('history', event)">Lịch Sử Nhận Diện</button>
+        </div>
+
+        <div class="tab-content active" id="image-tab">
+            <div class="upload-area" id="drop-zone" onclick="document.getElementById('file-input').click()">
+                <div class="upload-icon">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                </div>
+                <p>Click hoặc kéo thả ảnh vào đây</p>
+                <input type="file" id="file-input" hidden accept="image/*" onchange="handleFile(this.files[0])">
+            </div>
+            
+            <div class="results" id="image-results" style="display: none;">
+                <div class="image-preview">
+                    <img id="result-img" src="" alt="Processed Image">
+                </div>
+                <div class="data-panel glass-panel-inner">
+                    <h3>Kết Quả Phát Hiện</h3>
+                    <ul id="detections-list"></ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-content" id="webcam-tab">
+            <div class="webcam-container">
+                <button id="start-webcam" onclick="startWebcam()">Bắt Đầu Quét Webcam</button>
+                <button id="stop-webcam" class="btn-danger" onclick="stopWebcam()" style="display: none;">Dừng Webcam</button>
+                <div class="video-wrapper" id="video-wrapper" style="display: none;">
+                    <img id="webcam-feed" src="" alt="Webcam Feed">
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-content" id="history-tab">
+            <div class="data-panel glass-panel-inner" style="max-height: 600px; overflow-y: auto;">
+                <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--glass-border); padding-bottom: 10px; margin-bottom: 15px;">
+                    <h3 style="border: none; margin: 0; padding: 0;">Nhật Ký Lịch Sử</h3>
+                    <button class="btn-danger" style="padding: 6px 15px; font-size: 0.9rem; margin-bottom: 0;" onclick="clearHistory()">🗑️ Xóa Tất Cả</button>
+                </div>
+                <ul id="history-list">
+                    <li><span class="plate-time">Đang tải dữ liệu...</span></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
